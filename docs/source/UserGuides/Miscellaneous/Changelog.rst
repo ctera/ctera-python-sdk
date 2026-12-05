@@ -8,8 +8,10 @@ Bug Fixes
 ^^^^^^^^^
 
 * Add additional metadata to the ``export`` CLI command.
+* Support requesting a handle to an individual file in async file browser.
 
 Related issues and pull requests on GitHub: `#378 <https://github.com/ctera/ctera-python-sdk/pull/378>`_
+`#381 <https://github.com/ctera/ctera-python-sdk/pull/381>`_
 
 
 2.20.50
