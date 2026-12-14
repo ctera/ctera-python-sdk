@@ -1,0 +1,52 @@
+# Keeps VCS data, secrets and local junk out of the Docker build context
+# VCS and CI metadata: never belongs in an image (.git/config can hold tokens)
+.git
+.gitignore
+.gitattributes
+.gitmodules
+.github
+.gitlab-ci.yml
+Jenkinsfile*
+# Secrets and local credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.ssh
+.aws
+.netrc
+# Editors, OS, local tooling
+.idea
+.vscode
+*.swp
+.DS_Store
+.claude
+.agents
+# Logs and scratch
+*.log
+tmp/
+# --- Python ---
+__pycache__
+*.py[cod]
+.venv
+venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.tox
+*.egg-info
+htmlcov
+.coverage
+
+# Nested copies: the lines above match only at the top of the context
+**/.git
+**/.env
+**/.env.*
+devops_utils
+
+# .env templates hold no secrets: keep them
+!**/.env.example
+!**/.env.*.example
