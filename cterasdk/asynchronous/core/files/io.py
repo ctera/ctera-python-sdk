@@ -60,14 +60,20 @@ async def update_share(core, param):
 
 async def share(core, path, members, as_project, allow_reshare, allow_sync):
     async with fs.GetMetadata(listdir, core, path) as (_, resource):
-        async with fs.FilterShareMembers(_search_collaboration_member, core, members, resource.cloudFolderInfo.uid) as members:
+        async with fs.FilterShareMembers(_search_collaboration_member,
+                                         core,
+                                         members,
+                                         resource.cloudFolderInfo.uid) as members:  # pylint: disable=redefined-argument-from-local
             return await fs.Share(update_share, core, path, members, as_project, allow_reshare, allow_sync).a_execute()
 
 
 async def add_share_recipients(core, path, members):
     async with fs.GetMetadata(listdir, core, path) as (_, resource):
         async with fs.GetShareMetadata(list_shares, core, path) as shares:
-            async with fs.FilterShareMembers(_search_collaboration_member, core, members, resource.cloudFolderInfo.uid) as members:
+            async with fs.FilterShareMembers(_search_collaboration_member,
+                                             core,
+                                             members,
+                                             resource.cloudFolderInfo.uid) as members:  # pylint: disable=redefined-argument-from-local
                 return await fs.AddMembers(update_share, core, path, shares, members).a_execute()
 
 

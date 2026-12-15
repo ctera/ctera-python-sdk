@@ -17,7 +17,7 @@ def execute_with_retries(retries=None, backoff=None, max_backoff=None):
     """
     def decorator(func):
         @functools.wraps(func)
-        async def a_wrapper(*args, **kwargs):
+        async def a_wrapper(*args, **kwargs):  # pylint: disable=inconsistent-return-statements
             delay = backoff
             for try_num in range(retries):
                 try:
