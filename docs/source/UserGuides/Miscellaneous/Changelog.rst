@@ -268,8 +268,8 @@ With credentials set as environment variables
 
 .. code-block:: bash
 
-    export cterasdk.io.direct.access_key_id="L5WT94ULMS3KFNE7IK5O"
-    export cterasdk.io.direct.secret_access_key="CVZG1U07gRaY4sEdUmIH7tkHN7Vn63RKyvP6Rmrh"
+    export cterasdk.io.direct.access_key_id="<access-key-id>"
+    export cterasdk.io.direct.secret_access_key="<secret-access-key>"
     cterasdk.io.direct.download --endpoint https://192.168.94.137 --file-id 14390 --path ./art.png --no-verify-ssl --debug
 
 ..

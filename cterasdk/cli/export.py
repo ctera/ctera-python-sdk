@@ -459,7 +459,7 @@ def count_attributes(o, attributes):
     )
 
 
-async def retry(coro, retries, return_on_error=None):
+async def retry(coro, retries, return_on_error=None):  # pylint: disable=inconsistent-return-statements
     for attempt in range(retries):
         try:
             return await coro()
