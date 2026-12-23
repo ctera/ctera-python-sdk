@@ -1599,6 +1599,46 @@ Code examples to create Cloud Drive folders using Fusion Direct
    admin.cloudfs.drives.setoacl(folders_paths, owner_sid, True)
 
 
+Fusion Gateway (S3)
+^^^^^^^^^^^^^^^^^^^
+
+.. automethod:: cterasdk.core.cloudfs.Exports.add
+   :noindex:
+
+.. code-block:: python
+
+   svc_account = core_types.UserAccount('svc_account')
+
+   """Create a bucket on the root of a Cloud Drive Folder"""
+   admin.cloudfs.exports.add('finance', 'Finance', svc_account)
+
+   """Create a bucket on the 'dept/app' folder within a Cloud Drive Folder"""
+   admin.cloudfs.exports.add('finance-app', 'Finance', svc_account, path='dept/app')
+
+.. automethod:: cterasdk.core.cloudfs.Exports.get
+   :noindex:
+
+.. code-block:: python
+
+   bucket = admin.cloudfs.exports.get('finance-app')
+   print(bucket.bucketRootPath)
+
+.. automethod:: cterasdk.core.cloudfs.Exports.all
+   :noindex:
+
+.. code-block:: python
+
+   for bucket in admin.cloudfs.exports.all():
+      print(bucket.name, bucket.bucketRootPath)
+
+.. automethod:: cterasdk.core.cloudfs.Exports.delete
+   :noindex:
+
+.. code-block:: python
+
+   admin.cloudfs.exports.delete('finance-app')
+
+
 Shares
 ------
 
@@ -1646,46 +1686,6 @@ Shares
 
    for share in admin.shares.all():
       admin.shares.delete(share)
-
-
-Fusion Gateway S3 Buckets
--------------------------
-
-.. automethod:: cterasdk.core.cloudfs.Exports.add
-   :noindex:
-
-.. code-block:: python
-
-   svc_account = core_types.UserAccount('svc_account')
-
-   """Create a bucket on the root of a Cloud Drive Folder"""
-   admin.cloudfs.exports.add('finance', 'Finance', svc_account)
-
-   """Create a bucket on the 'dept/app' folder within a Cloud Drive Folder"""
-   admin.cloudfs.exports.add('finance-app', 'Finance', svc_account, bucket_root_path='dept/app')
-
-.. automethod:: cterasdk.core.cloudfs.Exports.get
-   :noindex:
-
-.. code-block:: python
-
-   bucket = admin.cloudfs.exports.get('finance-app')
-   print(bucket.bucketRootPath)
-
-.. automethod:: cterasdk.core.cloudfs.Exports.all
-   :noindex:
-
-.. code-block:: python
-
-   for bucket in admin.cloudfs.exports.all():
-      print(bucket.name, bucket.bucketRootPath)
-
-.. automethod:: cterasdk.core.cloudfs.Exports.delete
-   :noindex:
-
-.. code-block:: python
-
-   admin.cloudfs.exports.delete('finance-app')
 
 
 Global File Locking

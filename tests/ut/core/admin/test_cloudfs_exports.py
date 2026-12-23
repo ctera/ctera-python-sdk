@@ -17,7 +17,7 @@ class TestCoreExports(base_admin.BaseCoreTest):   # pylint: disable=too-many-pub
         self._cloudfolder = 'name'
         self._cloudfolder_owner = 'owner'
         self._cloudfolder_baseObjectRef = 'objs/1'
-        self._bucket_root_path = 'dept/app'
+        self._path = 'dept/app'
         self._find_cloudfolder = self.patch_call('cterasdk.core.cloudfs.CloudDrives.find')
         self._find_cloudfolder.return_value = munch.Munch({'baseObjectRef': self._cloudfolder_baseObjectRef})
 
@@ -31,27 +31,21 @@ class TestCoreExports(base_admin.BaseCoreTest):   # pylint: disable=too-many-pub
         self._assert_equal_objects(actual_param, expected_param)
         self.assertEqual(ret, add_response)
 
-    def test_add_export_with_bucket_root_path(self):
-        # GIVEN
+    def test_add_export_with_path(self):
         add_response = 'Success'
         self._init_global_admin(add_response=add_response)
-        # WHEN
         ret = cloudfs.Exports(self._global_admin).add(self._bucket_name, self._cloudfolder, self._cloudfolder_owner,
-                                                      bucket_root_path=self._bucket_root_path)
-        # THEN
+                                                      path=self._path)
         self._global_admin.api.add.assert_called_once_with('/buckets', mock.ANY)
         expected_param = self._get_add_bucket_param()
-        expected_param.bucketRootPath = self._bucket_root_path
+        expected_param.bucketRootPath = self._path
         actual_param = self._global_admin.api.add.call_args[0][1]
         self._assert_equal_objects(actual_param, expected_param)
         self.assertEqual(ret, add_response)
 
-    def test_add_export_without_bucket_root_path_omits_field(self):
-        # GIVEN
+    def test_add_export_without_path_omits_field(self):
         self._init_global_admin(add_response='Success')
-        # WHEN
         cloudfs.Exports(self._global_admin).add(self._bucket_name, self._cloudfolder, self._cloudfolder_owner)
-        # THEN
         actual_param = self._global_admin.api.add.call_args[0][1]
         self.assertNotIn('bucketRootPath', actual_param.__dict__)
 
@@ -64,24 +58,18 @@ class TestCoreExports(base_admin.BaseCoreTest):   # pylint: disable=too-many-pub
         return param
 
     def test_get_returns_bucket_root_path(self):
-        # GIVEN
-        get_response = munch.Munch({'name': self._bucket_name, 'bucketRootPath': self._bucket_root_path})
+        get_response = munch.Munch({'name': self._bucket_name, 'bucketRootPath': self._path})
         self._init_global_admin(get_response=get_response)
-        # WHEN
         ret = cloudfs.Exports(self._global_admin).get(self._bucket_name)
-        # THEN
         self._global_admin.api.get.assert_called_once_with(f'/buckets/{self._bucket_name}')
-        self.assertEqual(ret.bucketRootPath, self._bucket_root_path)
+        self.assertEqual(ret.bucketRootPath, self._path)
 
     def test_all_returns_bucket_root_path(self):
-        # GIVEN
-        bucket = munch.Munch({'name': self._bucket_name, 'bucketRootPath': self._bucket_root_path})
+        bucket = munch.Munch({'name': self._bucket_name, 'bucketRootPath': self._path})
         with mock.patch('cterasdk.core.cloudfs.query.iterator', return_value=iter([bucket])) as query_iterator_mock:
-            # WHEN
             ret = list(cloudfs.Exports(self._global_admin).all())
-            # THEN
             query_iterator_mock.assert_called_once_with(self._global_admin, '/buckets', mock.ANY)
-            self.assertEqual([b.bucketRootPath for b in ret], [self._bucket_root_path])
+            self.assertEqual([b.bucketRootPath for b in ret], [self._path])
 
     def test_modify_bucket_description(self):
         get_response = munch.Munch({'name': self._bucket_name})

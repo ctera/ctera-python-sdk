@@ -786,7 +786,7 @@ class Exports(BaseCommand):
         param = query.QueryParamBuilder().startFrom(0).countLimit(25).orFilter(True).build()
         return query.iterator(self._core, '/buckets', param)
 
-    def add(self, name, drive_name, drive_owner, description=None, bucket_root_path=None):
+    def add(self, name, drive_name, drive_owner, description=None, path=None):
         """
         Add Bucket
 
@@ -794,17 +794,16 @@ class Exports(BaseCommand):
         :param str drive_name: Cloud Drive Folder name
         :param str drive_owner: Cloud Drive Folder owner
         :param str,optional description: Bucket description
-        :param str,optional bucket_root_path: Path of a folder within the Cloud Drive Folder to use as the bucket root,
-         for example ``'dept/app'``. Defaults to the root of the Cloud Drive Folder
+        :param str,optional path: Path of a folder within the Cloud Drive Folder to use as the bucket root
         """
         param = Object()
         param._classname = 'Bucket'  # pylint: disable=protected-access
         param.description = description
         param.name = name
         param.cloudDrive = self._core.cloudfs.drives.find(drive_name, drive_owner, include=['baseObjectRef']).baseObjectRef
-        if bucket_root_path is not None:
-            param.bucketRootPath = bucket_root_path
-        logger.info('Adding Bucket. %s', {'name': name, 'bucket_root_path': bucket_root_path})
+        if path is not None:
+            param.bucketRootPath = path
+        logger.info('Adding Bucket. %s', {'name': name, 'Path': path or '/'})
         response = self._core.api.add('/buckets', param)
         logger.info('Bucket Added. %s', {'name': name})
         return response
