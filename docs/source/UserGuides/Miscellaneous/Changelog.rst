@@ -1,6 +1,15 @@
 Changelog
 =========
 
+2.20.53
+-------
+
+Improvements
+^^^^^^^^^^^^
+
+* Support the updated audit log events starting CTERA Edge Filer version 7.13,
+  see :py:class:`cterasdk.edge.enum.AuditEvents713`.
+
 2.20.52
 -------
 

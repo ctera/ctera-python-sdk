@@ -81,7 +81,7 @@ class Edge(Management):  # pylint: disable=too-many-instance-attributes
         self.aio = aio.AIO(self)
         self.antivirus = antivirus.Antivirus(self)
         self.array = array.Array(self)
-        self.audit = audit.Audit(self)
+        self.audit = modules.initialize(audit.AuditModule, self)
         self.backup = backup.Backup(self)
         self.cache = cache.Cache(self)
         self.cli = cli.CLI(self)
@@ -122,6 +122,7 @@ class Edge(Management):  # pylint: disable=too-many-instance-attributes
         self.volumes = volumes.Volumes(self)
 
     def _after_login(self):
+        self.audit = modules.initialize(audit.AuditModule, self)
         self.network = modules.initialize(network.NetworkModule, self)
         self.shares = modules.initialize(shares.SharesModule, self)
         self.ssl = modules.initialize(ssl.SSLModule, self)
