@@ -81,6 +81,13 @@ During testing, you may need to disable TLS verification if the Portal or Object
     cterasdk.settings.io.direct.api.settings.connector.ssl = False  # disable CTERA Portal TLS verification
     cterasdk.settings.io.direct.storage.settings.connector.ssl = False  # disable Object Storage TLS verification
 
+The secret key is not sent over HTTP, unless the Portal runs on the same machine (``localhost``).
+For development environments that support HTTP only, use:
+
+.. code-block:: python
+
+    cterasdk.settings.io.direct.allow_http = True  # development only: the secret key is sent unencrypted
+
 
 Blocks API
 ==========
@@ -215,6 +222,7 @@ Exceptions Hierarchy
         * DirectIOAPIError
             * ObjectNotFoundError
             * AuthorizationError
+                * InsecureConnectionError
             * UnsupportedStorageError
             * InvalidRequest
             * BlocksNotFoundError

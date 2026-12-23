@@ -75,6 +75,7 @@ class DirectIO(BaseSettings):
     api: AsynchronousClient = Field(default_factory=AsynchronousClient)
     storage: AsynchronousClient = Field(default_factory=AsynchronousClient)
     streamer: Streamer = Field(default_factory=Streamer)
+    allow_http: bool = False
 
 
 class IO(BaseSettings):

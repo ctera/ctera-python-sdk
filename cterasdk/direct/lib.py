@@ -1,7 +1,9 @@
 import logging
 import asyncio
+import cterasdk.settings
 
 from ..lib.retries import execute_with_retries
+from ..objects import uri
 from .types import Metadata, Block
 from .crypto import decrypt_key, decrypt_block
 from .decompressor import decompress
@@ -9,7 +11,7 @@ from ..exceptions.transport import BadRequest, Unauthorized, Unprocessable, Inte
 from ..exceptions.direct import (
     AuthorizationError, BlockListConnectionError, BlockListTimeout, BlockValidationException, BlocksNotFoundError,
     DecompressBlockError, DecryptBlockError, DecryptKeyError, DirectIOError, DownloadConnectionError,
-    DownloadError, DownloadTimeout, InvalidRequest, ObjectNotFoundError, UnsupportedStorageError
+    DownloadError, DownloadTimeout, InsecureConnectionError, InvalidRequest, ObjectNotFoundError, UnsupportedStorageError
 )
 
 
@@ -188,20 +190,54 @@ def decrypt_encryption_key(file_id, wrapped_key, secret_access_key):
         raise DecryptKeyError(file_id)
 
 
+def secret_key_allowed(baseurl):
+    """
+    The secret key is not sent over HTTP, unless the Portal runs on this machine or HTTP was explicitly allowed.
+    """
+    url = uri.components(baseurl)
+    return url.scheme != 'http' or url.hostname in ('localhost', '127.0.0.1', '::1') or cterasdk.settings.io.direct.allow_http
+
+
+async def authorized_get(api, credentials, file_id):
+    """
+    List blocks using the access key. If refused, use the access key and the secret key.
+
+    The expected credentials depend on the Portal version. A refusal is either 401 or 500.
+    Once the access key alone was accepted, 500 is a Portal error and the secret key is not sent.
+    """
+    bearer = credentials.bearer
+    bearer_with_secret = credentials.bearer_with_secret
+    try:
+        response = await api.get(f'{file_id}', headers={'Authorization': bearer})
+        if bearer != bearer_with_secret:
+            credentials.access_key_accepted = True
+        return response
+    except (Unauthorized, InternalServerError) as error:
+        if bearer_with_secret is None or bearer_with_secret == bearer:
+            raise
+        if credentials.access_key_accepted and isinstance(error, InternalServerError):
+            raise
+        if not secret_key_allowed(api.baseurl):
+            raise InsecureConnectionError(file_id) from error
+        response = await api.get(f'{file_id}', headers={'Authorization': bearer_with_secret})
+        credentials.send_secret_key = True
+        return response
+
+
 @execute_with_retries(retries=3, backoff=1, max_backoff=10)
-async def get_chunks(api, bearer, file_id):
+async def get_chunks(api, credentials, file_id):
     """
     Get Chunks.
 
     :param cterasdk.clients.clients.AsyncJSON api: Asynchronous JSON Client.
-    :param str bearer: Bearer Token.
+    :param cterasdk.direct.credentials.BaseCredentials credentials: Credentials.
     :param int file_id: File ID.
     :returns: Wrapped key and file chunks.
     :rtype: cterasdk.direct.types.Metadata
     """
     logger.debug('Listing blocks for file ID: %s', file_id)
     try:
-        response = await api.get(f'{file_id}', headers={'Authorization': bearer})
+        response = await authorized_get(api, credentials, file_id)
         if not response.chunks:
             logger.error('Could not find blocks for file ID: %s.', file_id)
             raise BlocksNotFoundError(file_id)

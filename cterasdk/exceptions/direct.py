@@ -32,8 +32,15 @@ class ObjectNotFoundError(DirectIOAPIError):
 
 class AuthorizationError(DirectIOAPIError):
 
+    def __init__(self, filename, strerror='Unauthorized: You do not have the necessary permissions to access this resource'):
+        super().__init__(errno.EACCES, strerror, filename)
+
+
+class InsecureConnectionError(AuthorizationError):
+
     def __init__(self, filename):
-        super().__init__(errno.EACCES, 'Unauthorized: You do not have the necessary permissions to access this resource', filename)
+        super().__init__(filename, 'The Portal refused the access key, and the secret key was not sent because the connection '
+                                   'is not encrypted. Use https')
 
 
 class UnsupportedStorageError(DirectIOAPIError):

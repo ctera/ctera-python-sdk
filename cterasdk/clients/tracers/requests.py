@@ -14,7 +14,7 @@ def tracer():
             'request': {
                 'method': params.method,
                 'url': str(params.url),
-                'headers': [dict(params.headers)] if params.headers else []
+                'headers': [redact(params.headers)] if params.headers else []
             }
         }
         logger.debug('Starting request. %s', serialize(param))
@@ -35,7 +35,7 @@ def tracer():
             'request': {
                 'method': params.response.method,
                 'url': str(params.response.real_url),
-                'headers': [dict(params.response.request_info.headers)]
+                'headers': [redact(params.response.request_info.headers)]
             },
             'response': {
                 'status': params.response.status,
@@ -51,6 +51,10 @@ def tracer():
     conf.on_request_end.append(on_request_end)
 
     return conf
+
+
+def redact(headers):
+    return {k: '*** Protected Value ***' if k.lower() == 'authorization' else v for k, v in headers.items()}
 
 
 def serialize(param):

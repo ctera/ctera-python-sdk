@@ -31,7 +31,7 @@ class DirectIO:
         self._credentials = Bearer(bearer) if bearer else KeyPair(access_key_id, secret_access_key)
 
     async def _chunks(self, file_id):
-        metadata = await get_chunks(self._api, self._credentials.bearer, file_id)
+        metadata = await get_chunks(self._api, self._credentials, file_id)
         if metadata.encrypted:
             metadata.encryption_key = decrypt_encryption_key(
                 metadata.file_id,

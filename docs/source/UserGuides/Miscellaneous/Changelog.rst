@@ -1,6 +1,18 @@
 Changelog
 =========
 
+2.20.53
+-------
+
+Improvements
+^^^^^^^^^^^^
+
+* Support Portal versions that require both the access key and the secret key for CTERA Direct IO.
+  Upgrade to this version to use API keys with these Portal versions.
+* The secret key is not sent over HTTP. Use an ``https://`` Portal URL. For development environments that support HTTP only,
+  use ``cterasdk.settings.io.direct.allow_http = True``.
+* Redact the ``Authorization`` header from debug logs.
+
 2.20.52
 -------
 
