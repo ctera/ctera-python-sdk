@@ -9,6 +9,8 @@ Improvements
 
 * Support the updated audit log events starting CTERA Edge Filer version 7.13,
   see :py:class:`cterasdk.edge.enum.AuditEvents713`.
+* Support creating a Fusion Gateway S3 bucket on a folder within a Cloud Drive Folder using the ``path``
+  argument of :py:func:`cterasdk.core.cloudfs.Exports.add`.
 
 2.20.52
 -------
