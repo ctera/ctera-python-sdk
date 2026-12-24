@@ -167,6 +167,7 @@ class Edge(Management):  # pylint: disable=too-many-instance-attributes
         self.default.cookie_jar.update_cookies(session, self.default.baseurl)
         self._login_object.sso(ticket)
         self.session().start_session(self)
+        self._after_login()
 
     def remote_access(self):
         return remote.remote_access(self, self._core)
