@@ -1,6 +1,15 @@
 Changelog
 =========
 
+2.20.53
+-------
+
+Improvements
+^^^^^^^^^^^^
+
+* Support creating a Fusion Gateway S3 bucket on a folder within a Cloud Drive Folder using the ``path``
+  argument of :py:func:`cterasdk.core.cloudfs.Exports.add`.
+
 2.20.52
 -------
 
