@@ -477,3 +477,44 @@ class Interval:
     Week = 'week'
     Month = 'month'
     Year = 'year'
+
+
+class AuditEvents713:
+    """
+    Audit log event types
+
+    :ivar str FileOpen: File Open
+    :ivar str FileRead: File Read
+    :ivar str FileWrite: File Write
+    :ivar str FileOpenDenied: File Open Denied
+    :ivar str ObjectCreate: File/Folder Create
+    :ivar str ObjectDelete: File/Folder Delete
+    :ivar str ObjectDeleteDenied: File/Folder Delete Denied
+    :ivar str ObjectMove: File/Folder Move & Rename
+    :ivar str GetAttribute: Get File/Folder Attributes
+    :ivar str SetAttribute: Set File/Folder Attributes
+    :ivar str GetExtendedAttribute: Get Extended Attributes
+    :ivar str SetExtendedAttribute: Set Extended Attributes
+    :ivar str DeleteExtendedAttribute: Delete Extended Attributes
+    :ivar str GetSecurity: Get Security Descriptor (ACL)
+    :ivar str SetSecurity: Set ACL
+    :ivar str SetSecurityDenied: ACL Change Denied
+    :ivar str ChangeOwner: Change Owner
+    """
+    FileOpen = "open"
+    FileRead = "read"
+    FileWrite = "write"
+    FileOpenDenied = "open_denied"
+    ObjectCreate = "obj_create"
+    ObjectDelete = "obj_delete"
+    ObjectDeleteDenied = "obj_delete_denied"
+    ObjectMove = "obj_move"
+    GetAttribute = "get_attribute"
+    SetAttribute = "set_attribute"
+    GetExtendedAttribute = "get_extended_attribute"
+    SetExtendedAttribute = "set_extended_attribute"
+    DeleteExtendedAttribute = "delete_extended_attribute"
+    GetSecurity = "get_security"
+    SetSecurity = "set_security"
+    SetSecurityDenied = "set_security_denied"
+    ChangeOwner = "change_owner"
